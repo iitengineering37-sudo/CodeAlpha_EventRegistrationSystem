@@ -1,0 +1,16 @@
+<article class="card">
+  <a class="card-media" href="{{ event.get_absolute_url }}" aria-label="{{ event.title }}">
+    {% if event.image %}<img src="{{ event.image.url }}" alt="" loading="lazy">{% else %}<div class="placeholder">{{ event.get_category_display }}</div>{% endif %}
+    <div class="stub"><b>{{ event.date|date:"j" }}</b><span>{{ event.date|date:"M Y" }}</span></div>
+  </a>
+  <div class="card-body">
+    <div><span class="badge">{{ event.get_category_display }}</span></div>
+    <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
+    <div class="meta-line">{{ event.date|date:"D, j M" }} at {{ event.time|time:"g:i A" }}</div>
+    <div class="meta-line">{{ event.venue }}</div>
+    <div class="card-foot">
+      <span class="{% if event.is_full or event.deadline_passed %}seats-none{% elif event.available_seats <= 10 %}seats-low{% else %}seats-ok{% endif %}">{{ event.availability_label }}</span>
+      <a class="btn btn-sm btn-outline" href="{{ event.get_absolute_url }}">View details</a>
+    </div>
+  </div>
+</article>

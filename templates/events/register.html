@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register for {{ event.title }}{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>Register</h1>
+  <p class="muted"><strong>{{ event.title }}</strong><br>{{ event.date|date:"j F Y" }}, {{ event.time|time:"g:i A" }} · {{ event.venue }}<br>{{ event.availability_label }}</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <button class="btn btn-block" type="submit">Confirm registration</button>
+  </form>
+  <p class="form-alt"><a href="{{ event.get_absolute_url }}">Back to event details</a></p>
+</div>
+{% endblock %}

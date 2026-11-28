@@ -1,0 +1,22 @@
+{% for reg in rows %}
+<tr>
+  <td><a class="title" href="{{ reg.event.get_absolute_url }}">{{ reg.event.title }}</a><br><span class="muted">{{ reg.event.get_category_display }}</span></td>
+  <td>{{ reg.event.date|date:"j M Y" }}<br><span class="muted">{{ reg.event.time|time:"g:i A" }}</span></td>
+  <td>{{ reg.event.venue }}</td>
+  <td>{{ reg.created_at|date:"j M Y" }}</td>
+  <td>
+    {% if reg.is_confirmed and reg.event.is_past %}<span class="badge completed">Completed</span>
+    {% else %}<span class="badge {{ reg.status }}">{{ reg.get_status_display }}</span>{% endif %}
+  </td>
+  <td>
+    <div class="actions">
+      <a class="btn btn-sm btn-outline" href="{% url 'events:confirmation' reg.pk %}">Details</a>
+      {% if reg.can_cancel %}
+      <form method="post" action="{% url 'events:cancel' reg.pk %}" data-confirm="Cancel your registration for {{ reg.event.title|escapejs }}?">
+        {% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Cancel</button>
+      </form>
+      {% endif %}
+    </div>
+  </td>
+</tr>
+{% endfor %}

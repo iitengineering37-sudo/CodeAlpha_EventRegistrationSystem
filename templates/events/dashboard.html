@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>Hello, {{ user.first_name|default:user.username }}</h1><p>Here's where your events stand.</p></div></section>
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="stats">
+    <div class="stat"><b>{{ stats.total }}</b><span>Total registered events</span></div>
+    <div class="stat"><b>{{ stats.upcoming }}</b><span>Upcoming</span></div>
+    <div class="stat completed"><b>{{ stats.completed }}</b><span>Completed</span></div>
+    <div class="stat cancelled"><b>{{ stats.cancelled }}</b><span>Cancelled</span></div>
+  </div>
+  <div class="section-head"><h2>Your upcoming events</h2><a href="{% url 'events:my_registrations' %}">See all registrations</a></div>
+  {% if upcoming %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>When</th><th>Venue</th><th>Registered</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>{% include "partials/_registration_rows.html" with rows=upcoming %}</tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><h3>No upcoming events</h3><p>Register for an event and it will show up here.</p><a class="btn" href="{% url 'events:list' %}">Browse events</a></div>
+  {% endif %}
+</div></section>
+{% endblock %}

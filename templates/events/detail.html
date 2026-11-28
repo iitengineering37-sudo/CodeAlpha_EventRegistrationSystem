@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="badge">{{ event.get_category_display }}</span>
+    <h1 style="margin-top:10px">{{ event.title }}</h1>
+    <p>{{ event.date|date:"l, j F Y" }} at {{ event.time|time:"g:i A" }} · {{ event.venue }}</p>
+  </div>
+</section>
+<div class="container detail-grid">
+  <div>
+    {% if event.image %}<div class="detail-hero"><img src="{{ event.image.url }}" alt="{{ event.title }}"></div>{% endif %}
+    <h2>About this event</h2>
+    <p class="description">{{ event.description }}</p>
+  </div>
+  <aside class="panel" aria-label="Registration">
+    <ul class="facts">
+      <li><span>Date and time</span><strong>{{ event.date|date:"j F Y" }}, {{ event.time|time:"g:i A" }}</strong></li>
+      <li><span>Venue</span><strong>{{ event.venue }}</strong></li>
+      <li><span>Register before</span><strong>{{ event.registration_deadline|date:"j F Y, g:i A" }}</strong></li>
+      <li>
+        <span>Availability</span>
+        <strong>{{ event.availability_label }}</strong>
+        <div class="meter" role="img" aria-label="{{ event.available_seats }} of {{ event.capacity }} seats left"><i style="width: {% widthratio event.available_seats event.capacity 100 %}%"></i></div>
+      </li>
+    </ul>
+
+    {% if registration and registration.is_confirmed %}
+      <div class="registered-note"><strong>You're registered.</strong><br>Status: {{ registration.get_status_display }}</div>
+      <a class="btn btn-block" href="{% url 'events:confirmation' registration.pk %}">View confirmation</a>
+      {% if registration.can_cancel %}
+      <form method="post" action="{% url 'events:cancel' registration.pk %}" data-confirm="Cancel your registration for this event?" style="margin-top:10px">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ event.get_absolute_url }}">
+        <button class="btn btn-danger btn-block" type="submit">Cancel registration</button>
+      </form>
+      {% endif %}
+    {% elif event.is_past %}
+      <p class="closed-note">This event has ended.</p>
+    {% elif event.deadline_passed %}
+      <p class="closed-note">Registration has closed.</p>
+    {% elif event.is_full %}
+      <p class="closed-note">This event is fully booked.</p>
+    {% elif user.is_authenticated %}
+      <a class="btn btn-block" href="{% url 'events:register' event.pk %}">Register now</a>
+    {% else %}
+      <a class="btn btn-block" href="{% url 'accounts:login' %}?next={% url 'events:register' event.pk %}">Log in to register</a>
+      <p class="help" style="text-align:center;margin-top:10px">New here? <a href="{% url 'accounts:register' %}?next={% url 'events:register' event.pk %}">Create an account</a></p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

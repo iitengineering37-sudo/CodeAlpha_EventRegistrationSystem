@@ -1,0 +1,26 @@
+# Render Blueprint. Every resource below is explicitly on the FREE plan.
+# Free web service: spins down after 15 min idle, ephemeral disk (uploads are lost on redeploy).
+# Free Postgres: 1 GB, EXPIRES 30 days after creation (see DEPLOYMENT section of README.md).
+services:
+  - type: web
+    name: event-registration-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate --no-input && python manage.py seed_events
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: event-registration-db
+          property: connectionString
+
+databases:
+  - name: event-registration-db
+    plan: free

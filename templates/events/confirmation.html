@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Registration confirmed{% endblock %}
+{% block content %}
+{% with event=registration.event %}
+<div class="confirm-wrap">
+  {% if registration.is_confirmed %}
+    <div class="confirm-check" aria-hidden="true">✓</div>
+    <h1 style="font-size:2.2rem">You're registered</h1>
+    <p style="margin-inline:auto" class="muted">Keep this page for your records. Registration number <span class="reg-id">#{{ registration.pk }}</span>.</p>
+  {% else %}
+    <h1 style="font-size:2.2rem">Registration cancelled</h1>
+    <p style="margin-inline:auto" class="muted">This registration (#{{ registration.pk }}) was cancelled and its seat has been released.</p>
+  {% endif %}
+  <article class="ticket">
+    <div class="ticket-top">
+      <span class="badge {{ registration.status }}">{{ registration.get_status_display }}</span>
+      <h3 style="margin-top:12px">{{ event.title }}</h3>
+      <div class="ticket-meta">
+        <span>{{ event.date|date:"l, j F Y" }}, {{ event.time|time:"g:i A" }}</span>
+        <span>{{ event.venue }}</span>
+      </div>
+    </div>
+    <div class="ticket-tear"></div>
+    <div class="ticket-bottom ticket-meta">
+      <span><strong>{{ registration.full_name }}</strong></span>
+      <span>{{ registration.email }}</span>
+      <span>{{ registration.phone }}</span>
+      <span>Registered on {{ registration.created_at|date:"j M Y, g:i A" }}</span>
+    </div>
+  </article>
+  <div class="hero-actions" style="justify-content:center">
+    <a class="btn" href="{% url 'events:my_registrations' %}">View my registrations</a>
+    <a class="btn btn-outline" href="{% url 'events:list' %}">Browse more events</a>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

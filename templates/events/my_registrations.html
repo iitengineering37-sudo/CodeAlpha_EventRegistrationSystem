@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My registrations{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>My registrations</h1><p>Every event you have signed up for, with its current status.</p></div></section>
+<section class="section" style="padding-top:24px"><div class="container">
+  {% if registrations %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>When</th><th>Venue</th><th>Registered</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>{% include "partials/_registration_rows.html" with rows=registrations %}</tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><h3>You haven't registered for anything yet</h3><p>Browse upcoming events and reserve your first seat.</p><a class="btn" href="{% url 'events:list' %}">Browse events</a></div>
+  {% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Upcoming events</h1>
+    <p>Find something to attend, learn from or compete in.</p>
+    <form class="filters" method="get" role="search">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search events by name" aria-label="Search events by name">
+      {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+      <button class="btn" type="submit">Search</button>
+      {% if query or category %}<a class="btn btn-outline" href="{% url 'events:list' %}">Clear</a>{% endif %}
+    </form>
+    <div class="chips">
+      <a class="chip {% if not category %}active{% endif %}" href="?{% if query %}q={{ query|urlencode }}{% endif %}">All</a>
+      {% for value, label in categories %}
+        <a class="chip {% if category == value %}active{% endif %}" href="?category={{ value }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <p class="result-count">{{ events|length }} event{{ events|length|pluralize }} found</p>
+    {% if events %}
+      <div class="grid">{% for event in events %}{% include "partials/_event_card.html" %}{% endfor %}</div>
+    {% else %}
+      <div class="empty"><h3>No events match your search</h3><p>Try a different name or clear the category filter.</p><a class="btn" href="{% url 'events:list' %}">Show all events</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

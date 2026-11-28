@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>Create your account</h1>
+  <p class="muted">It takes a minute, and you can register for events straight away.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    <button class="btn btn-block" type="submit">Create account</button>
+  </form>
+  <p class="form-alt">Already registered? <a href="{% url 'accounts:login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">Log in</a></p>
+</div>
+{% endblock %}

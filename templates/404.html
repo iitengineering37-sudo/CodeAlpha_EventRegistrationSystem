@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="container notfound">
+  <p class="big">404</p>
+  <h1 style="font-size:2rem">We couldn't find that page</h1>
+  <p class="muted">The link may be old, or the event or registration may no longer exist.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a class="btn" href="{% url 'events:home' %}">Back to home</a>
+    <a class="btn btn-outline" href="{% url 'events:list' %}">Browse events</a>
+  </div>
+</section>
+{% endblock %}

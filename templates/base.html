@@ -1,0 +1,74 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EventDesk{% endblock %} | Event Registration System</title>
+  <meta name="description" content="Discover campus events, register in seconds and manage your registrations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="{% url 'events:home' %}"><span class="brand-mark" aria-hidden="true">✦</span>EventDesk</a>
+    <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{% url 'events:home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+      <li><a href="{% url 'events:list' %}" {% if request.resolver_match.url_name == 'list' %}class="active"{% endif %}>Events</a></li>
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'events:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="active"{% endif %}>Dashboard</a></li>
+        <li><a href="{% url 'events:my_registrations' %}" {% if request.resolver_match.url_name == 'my_registrations' %}class="active"{% endif %}>My registrations</a></li>
+        {% if user.is_staff %}<li><a href="{% url 'admin:index' %}">Admin</a></li>{% endif %}
+        <li class="nav-user">{{ user.first_name|default:user.username }}</li>
+        <li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="link" type="submit">Log out</button></form></li>
+      {% else %}
+        <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+        <li><a class="btn btn-sm" href="{% url 'accounts:register' %}">Sign up</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</header>
+
+{% if messages %}
+<div class="container">
+  <ul class="messages" role="status">
+    {% for message in messages %}
+      <li class="message {{ message.tags }}"><span>{{ message }}</span><button type="button" aria-label="Dismiss">×</button></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <div class="container footer-main">
+    <div>
+      <h4>EventDesk</h4>
+      <p>Discover events. Register. Participate.</p>
+      <p>Event Registration System · Code Alpha Internship, Task 2</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="{% url 'events:list' %}">All events</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'events:my_registrations' %}">My registrations</a></li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+          <li><a href="{% url 'accounts:register' %}">Create an account</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="credit-band">
+    <p class="credit-name">Designed and Developed by Rushikesh Ghodke</p>
+    <p class="credit-college">IICT, JNEC, MGM UNIVERSITY, Chh-Sambhajinagar, Maharashtra</p>
+  </div>
+</footer>
+<script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
